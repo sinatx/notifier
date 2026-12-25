@@ -10,6 +10,7 @@ This is a Laravel Package for SMS Service Integration.
 
 - [ghasedak](https://ghasedak.io/)
 - [sms.ir](https://sms.ir/)
+- [farazsms](https://farazsms.com/)
 
 ## How to install and config [sinarajabpour1998/notifier](https://github.com/sinarajabpour1998/notifier) package?
 
@@ -62,6 +63,29 @@ php artisan migrate
             ->options(['method' => 'otp','ghasedak_template_name' => 'registration', 'hasPassword' => 'yes'])
             ->send();
     ```
+
+- Faraz SMS simple method example :
+
+    ```php
+      Notifier::driver('farazsms')
+            ->userId(2)
+            ->templateId(1)
+            ->options(['method' => 'simple'])
+            ->send();
+    ```
+
+- Faraz SMS pattern / OTP method example :
+
+    ```php
+      Notifier::driver('farazsms')
+            ->userId(2)
+            ->templateId(1)
+            ->params(['param1' => '12345'])
+            ->options(['method' => 'otp','farazsms_pattern_code' => 'YOUR_PATTERN_CODE', 'hasPassword' => 'yes'])
+            ->send();
+    ```
+
+    Pattern attributes default to `var1` … `var10` from `param1` … `param10`. You can also pass `'attributes' => ['code' => '12345']` in options when the approved pattern uses custom variable names. Official REST docs: [docs.farazsms.com](https://docs.farazsms.com).
 
 ## Parameters
 | Parameter | Required | Description | Type | Example |  

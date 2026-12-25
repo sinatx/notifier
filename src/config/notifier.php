@@ -8,7 +8,7 @@ return [
     |
     | This value determines which of the following sms service to use.
     | You can switch to a different driver at runtime.
-    | Available Drivers : auto (Switch on failure) , ghasedak, smsir
+    | Available Drivers : auto (Switch on failure) , ghasedak, smsir, farazsms
     |
     */
     'default' => 'smsir',
@@ -58,6 +58,16 @@ return [
 
             ]
         ],
+        'farazsms' => [
+            'constructor' => [
+                'api_key' => env('FARAZSMS_API_KEY','Your farazsms.com api key'),
+                'api_url' => env('FARAZSMS_API_URL','https://api.farazsms.com'),
+                'line_number' => env('FARAZSMS_LINE_NUMBER','Your farazsms.com line number')
+            ],
+            'options' => [
+
+            ]
+        ],
         'smart_sms' => [
             'constructor' => [
                 'line_number' => env('SMARTSMS_LINE_NUMBER'),
@@ -82,6 +92,7 @@ return [
     */
     'drivers' => [
         'ghasedak' => \Sinarajabpour1998\Notifier\Drivers\Ghasedak::class,
-        'smsir' => \Sinarajabpour1998\Notifier\Drivers\Smsir::class
+        'smsir' => \Sinarajabpour1998\Notifier\Drivers\Smsir::class,
+        'farazsms' => \Sinarajabpour1998\Notifier\Drivers\Farazsms::class
     ]
 ];
