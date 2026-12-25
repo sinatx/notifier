@@ -20,6 +20,18 @@
             "Sinarajabpour1998\\Notifier\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Sinarajabpour1998\\Notifier\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6|^10.5",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
     "extra": {
         "laravel": {
             "providers": [
